@@ -299,8 +299,15 @@ class OnboardingTest extends TestCase
 
         $this->actingAs($hr)->get(route('admin.employees.onboarding', $employee))
             ->assertInertia(fn (Assert $page) => $page->where('onboarding.status', 'submitted')->where('onboarding.progress.complete', true)
-                // HR sees the account number masked.
-                ->where('onboarding.bank.account_number', '••••••••7890'));
+                // HR may see pay, so it sees the full account number.
+                ->where('onboarding.bank.account_number', '001234567890'));
+
+        // Someone who may view the profile but not pay sees only the last four digits.
+        $role = \App\Models\Role::create(['name' => 'Viewer', 'slug' => 'viewer']);
+        $role->syncPermissions(['employees.view']);
+        $viewer = User::factory()->create(['role_id' => $role->id]);
+        $this->actingAs($viewer)->get(route('admin.employees.onboarding', $employee))
+            ->assertInertia(fn (Assert $page) => $page->where('onboarding.bank.account_number', '••••••••7890'));
 
         $this->actingAs($hr)->post(route('admin.employees.onboarding.send-back', $employee), ['note' => 'PAN is blurred.'])->assertSessionHas('success');
         $this->assertSame(OnboardingStatus::Returned, $employee->fresh()->onboarding_status);

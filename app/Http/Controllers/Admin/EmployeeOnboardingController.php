@@ -30,7 +30,8 @@ class EmployeeOnboardingController extends Controller
 
         return Inertia::render('admin/employees/onboarding', [
             'employee' => EmployeeProfile::header($employee, $viewer),
-            'onboarding' => $employee->onboarding_status === null ? null : OnboardingPresenter::state($employee),
+            // The full account number goes to those who may see this person's pay (the same level of trust); others see the last four digits.
+            'onboarding' => $employee->onboarding_status === null ? null : OnboardingPresenter::state($employee, fullAccountNumber: $canSeePay),
             'mailIsLocal' => EmployeeInvitations::mailIsLocal(),
             // The letters HR can generate here: internship letters for interns, offer and welcome letters for staff.
             // Letters that state pay only for those who may see it.
