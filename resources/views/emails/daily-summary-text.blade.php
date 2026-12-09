@@ -13,32 +13,36 @@ Owner {{ $p['owner'] ?? '—' }}{{ $p['due'] ? ' · due '.$p['due'] : '' }}
 {{ $p['url'] }}
 
 PENDING
-@foreach (['Overdue tasks' => $p['pending']['overdue'], 'Due in the next 7 days' => $p['pending']['due_soon'], 'Open bugs' => $p['pending']['bugs'], 'Awaiting review' => $p['pending']['reviews']] as $title => $list)
+@foreach (['Overdue tasks' => $p['pending']['overdue'], 'Due in the next 7 days' => $p['pending']['due_soon']] as $title => $list)
 @if ($list['rows'])
 {{ $title }}:
 @foreach ($list['rows'] as $row)
-- {{ $row['reference'] }} {{ $row['title'] }}{{ isset($row['days']) ? ' — '.$row['days'].' days late' : '' }}{{ isset($row['status']) ? ' — '.$row['status'] : '' }}{{ array_key_exists('assignee', $row) ? ' · '.($row['assignee'] ?? 'unassigned') : '' }}
+- {{ $row['reference'] }} {{ $row['title'] }}{{ isset($row['days']) ? ' — '.$row['days'].' days late' : '' }} · {{ $row['assignee'] ?? 'unassigned' }}
 @endforeach
 @if ($list['more'])
   and {{ $list['more'] }} more
 @endif
 @endif
 @endforeach
+@if ($p['counts']['open_bugs'])
+Open bugs: {{ $p['counts']['open_bugs'] }} — {{ $p['bugs_url'] }}
+@endif
+@if ($p['counts']['reviews'])
+Merge requests awaiting review: {{ $p['counts']['reviews'] }} — {{ $p['reviews_url'] }}
+@endif
 
 SINCE THE LAST SUMMARY
 @if (! $p['changed'])
 No changes.
 @else
-@foreach (['Tasks' => $p['changes']['tasks'], 'Bugs' => $p['changes']['bugs']] as $title => $list)
+{{ $p['counts']['created'] }} tasks created · {{ $p['counts']['completed'] }} completed · {{ $p['counts']['bugs_reported'] }} bugs reported · {{ $p['counts']['bugs_closed'] }} closed · {{ $p['counts']['merged'] }} merged
+@foreach (['Tasks' => $p['changes']['tasks']] as $title => $list)
 @foreach ($list['rows'] as $row)
 - {{ $row['reference'] }} {{ $row['title'] }}: {{ $row['created'] ? 'New' : $row['from'] }} → {{ $row['to'] }}{{ $row['by'] ? ' (by '.$row['by'].')' : '' }}
 @endforeach
 @if ($list['more'])
   and {{ $list['more'] }} more {{ strtolower($title) }}
 @endif
-@endforeach
-@foreach ($p['changes']['merged']['rows'] as $row)
-- {{ $row['reference'] }} {{ $row['title'] }}: merged{{ $row['by'] ? ' by '.$row['by'] : '' }}
 @endforeach
 @endif
 @endforeach

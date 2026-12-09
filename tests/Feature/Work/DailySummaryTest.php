@@ -110,7 +110,7 @@ class DailySummaryTest extends TestCase
         Mail::assertNothingSent();
     }
 
-    public function test_pending_lists_overdue_and_upcoming_tasks_open_bugs()
+    public function test_pending_lists_overdue_and_upcoming_tasks_and_counts_open_bugs()
     {
         Task::factory()->create(['project_id' => $this->project->id, 'assigned_to' => $this->dev->id, 'title' => 'Late one', 'status' => TaskStatus::InProgress, 'due_date' => Clock::today()->subDays(3)]);
         Task::factory()->create(['project_id' => $this->project->id, 'title' => 'Soon one', 'status' => TaskStatus::Todo, 'due_date' => Clock::today()->addDays(2)]);
@@ -123,7 +123,9 @@ class DailySummaryTest extends TestCase
         $this->assertSame(['Late one'], array_column($s['pending']['overdue']['rows'], 'title'));
         $this->assertSame(3, $s['pending']['overdue']['rows'][0]['days']);
         $this->assertSame(['Soon one'], array_column($s['pending']['due_soon']['rows'], 'title'));
-        $this->assertSame(['Crash'], array_column($s['pending']['bugs']['rows'], 'title'));
+        // Bugs are counted, not listed.
+        $this->assertSame(1, $s['counts']['open_bugs']);
+        $this->assertArrayNotHasKey('bugs', $s['pending']);
         $this->assertSame(33, $s['progress']);
     }
 
@@ -170,6 +172,10 @@ class DailySummaryTest extends TestCase
 
         $html = $mail->render();
         $this->assertStringContainsString('Late one', $html);
+        // The bug shows as a number with a link, never by title.
+        $this->assertStringNotContainsString('Crash', $html);
+        $this->assertStringContainsString('Open bugs: 1', $html);
+        $this->assertStringContainsString(route('projects.testing', $this->project), $html);
         $this->assertStringContainsString('1 day late', $html);
         $this->assertStringContainsString('Hi Olive,', $html);
         $this->assertStringContainsString('the last summary ('.now()->subDay()->timezone(app(Settings::class)->get('display.timezone'))->format('j M Y, g:i A').')', $html);

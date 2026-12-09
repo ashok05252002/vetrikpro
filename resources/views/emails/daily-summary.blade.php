@@ -55,7 +55,7 @@
             <p style="margin:18px 0 6px; font-size:13px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#5b6170;">Pending</p>
             @php
                 $pending = $p['pending'];
-                $nothingPending = ! $pending['overdue']['rows'] && ! $pending['due_soon']['rows'] && ! $pending['bugs']['rows'] && ! $pending['reviews']['rows'];
+                $nothingPending = ! $pending['overdue']['rows'] && ! $pending['due_soon']['rows'] && ! $p['counts']['open_bugs'] && ! $p['counts']['reviews'];
             @endphp
             @if ($nothingPending)
                 <p style="margin:0; {{ $muted }}">Nothing pending — no overdue or upcoming tasks, open bugs or reviews.</p>
@@ -64,8 +64,6 @@
             @foreach ([
                 ['Overdue tasks', $pending['overdue'], '#d03b3b'],
                 ['Due in the next 7 days', $pending['due_soon'], null],
-                ['Open bugs', $pending['bugs'], null],
-                ['Merge requests awaiting review', $pending['reviews'], null],
             ] as [$title, $list, $colour])
                 @if ($list['rows'])
                     <p style="margin:10px 0 4px; font-size:13px; font-weight:600; color:{{ $colour ?? '#1f2430' }};">{{ $title }} ({{ count($list['rows']) + $list['more'] }})</p>
@@ -77,12 +75,8 @@
                                     <div style="{{ $muted }}">
                                         @isset($row['days'])
                                             due {{ $row['due'] }} <span style="color:#d03b3b; font-weight:600;">({{ $plural($row['days'], 'day') }} late)</span> · {{ $row['assignee'] ?? 'unassigned' }}
-                                        @elseif (isset($row['due']))
-                                            due {{ $row['due'] }} · {{ $row['assignee'] ?? 'unassigned' }}
-                                        @elseif (isset($row['status']))
-                                            {{ $row['status'] }} · {{ $row['assignee'] ?? 'unassigned' }}
                                         @else
-                                            by {{ $row['requester'] ?? '—' }} · reviewer {{ $row['reviewer'] ?? 'any dev admin' }}
+                                            due {{ $row['due'] }} · {{ $row['assignee'] ?? 'unassigned' }}
                                         @endisset
                                     </div>
                                 </td>
@@ -92,6 +86,13 @@
                             <tr><td style="padding:8px 14px; {{ $muted }}">and {{ $list['more'] }} more</td></tr>
                         @endif
                     </table>
+                @endif
+            @endforeach
+
+            {{-- Bugs and merge requests: the number only; the detail is a click away. --}}
+            @foreach ([['Open bugs', $p['counts']['open_bugs'], $p['bugs_url'], 'view in Testing'], ['Merge requests awaiting review', $p['counts']['reviews'], $p['reviews_url'], 'view in Git']] as [$title, $count, $url, $linkLabel])
+                @if ($count)
+                    <p style="margin:10px 0 0; font-size:13px; color:#1f2430;"><span style="font-weight:600;">{{ $title }}: {{ $count }}</span> <span style="{{ $muted }}">·</span> <a href="{{ $url }}" style="color:#5b6170;">{{ $linkLabel }}</a></p>
                 @endif
             @endforeach
 
@@ -105,7 +106,7 @@
                     {{ $plural($c['created'], 'task') }} created · {{ $c['completed'] }} completed · {{ $plural($c['bugs_reported'], 'bug') }} reported · {{ $c['bugs_closed'] }} closed · {{ $c['merged'] }} merged
                 </p>
 
-                @foreach ([['Tasks', $p['changes']['tasks']], ['Bugs', $p['changes']['bugs']], ['Merged', $p['changes']['merged']]] as [$title, $list])
+                @foreach ([['Tasks', $p['changes']['tasks']]] as [$title, $list])
                     @if ($list['rows'])
                         <p style="margin:10px 0 4px; font-size:13px; font-weight:600; color:#1f2430;">{{ $title }}</p>
                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #eceef4; border-radius:10px; font-size:13px;">
@@ -114,11 +115,7 @@
                                     <td style="padding:8px 14px; {{ $loop->last && ! $list['more'] ? '' : 'border-bottom:1px solid #eceef4;' }}">
                                         <a href="{{ $row['url'] }}" style="color:#1f2430; text-decoration:none;"><span style="{{ $ref }}">{{ $row['reference'] }}</span> {{ $row['title'] }}</a>
                                         <div style="{{ $muted }}">
-                                            @if ($title === 'Merged')
-                                                merged by {{ $row['by'] ?? '—' }}
-                                            @else
-                                                {{ $row['created'] ? 'New' : $row['from'] }} → <strong style="color:#3d4354;">{{ $row['to'] }}</strong>@if ($row['by']) · by {{ $row['by'] }}@endif
-                                            @endif
+                                            {{ $row['created'] ? 'New' : $row['from'] }} → <strong style="color:#3d4354;">{{ $row['to'] }}</strong>@if ($row['by']) · by {{ $row['by'] }}@endif
                                         </div>
                                     </td>
                                 </tr>

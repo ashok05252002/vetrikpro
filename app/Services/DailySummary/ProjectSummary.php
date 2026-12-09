@@ -5,7 +5,6 @@ namespace App\Services\DailySummary;
 use App\Enums\MergeRequestStatus;
 use App\Enums\TaskStatus;
 use App\Enums\TestPointStatus;
-use App\Models\MergeRequest;
 use App\Models\Project;
 use App\Models\StatusChange;
 use App\Models\Task;
@@ -17,6 +16,9 @@ use Illuminate\Support\Collection;
 /**
  * One project's section of the daily summary email: where it stands, what is
  * still pending, and what changed since the recipient's last email.
+ *
+ * Tasks are listed row by row. Bugs and merge requests are only counted, with
+ * a link to the project's Testing and Git pages for the detail.
  *
  * The changes come from the status log (`status_changes`), which every task
  * and bug writes from its model events, so nothing that moved is missed
@@ -41,23 +43,13 @@ final class ProjectSummary
         $overdue = $open->filter(fn (Task $t) => $t->isOverdue())->sortBy('due_date');
         $dueSoon = $open->filter(fn (Task $t) => $t->due_date !== null && ! $t->isOverdue() && $t->due_date->lte($today->copy()->addWeek()))->sortBy('due_date');
 
-        $bugs = $project->testPoints()->with('assignee:id,name')
-            ->where('status', '!=', TestPointStatus::Closed)
-            ->orderBy('number')
-            ->get();
-
-        $reviews = $project->mergeRequests()->with(['requester:id,name', 'reviewer:id,name'])
-            ->where('status', MergeRequestStatus::Open)
-            ->orderBy('number')
-            ->get();
+        $openBugs = $project->testPoints()->where('status', '!=', TestPointStatus::Closed)->count();
+        $reviews = $project->mergeRequests()->where('status', MergeRequestStatus::Open)->count();
 
         $taskChanges = $this->changes($project, Task::class, $since, fn (string $s) => TaskStatus::from($s)->label(), 'tasks.show');
         $bugChanges = $this->changes($project, TestPoint::class, $since, fn (string $s) => TestPointStatus::from($s)->label(), 'testing.points.show');
 
-        $merged = $project->mergeRequests()->with('mergedBy:id,name')
-            ->where('merged_at', '>', $since)
-            ->orderBy('merged_at')
-            ->get();
+        $merged = $project->mergeRequests()->where('merged_at', '>', $since)->count();
 
         $stages = collect(TaskStatus::cases())->map(fn (TaskStatus $s) => [
             'label' => $s->label(),
@@ -69,19 +61,21 @@ final class ProjectSummary
             'code' => $project->code,
             'owner' => $project->owner?->name,
             'url' => route('projects.show', $project),
+            'bugs_url' => route('projects.testing', $project),
+            'reviews_url' => route('projects.git', $project),
             'progress' => $tasks->isEmpty() ? 0 : (int) round($tasks->where('status', TaskStatus::Done)->count() / $tasks->count() * 100),
             'due' => $project->due_date?->format('j M Y'),
             'stages' => $stages,
             'counts' => [
                 'open_tasks' => $open->count(),
                 'overdue' => $overdue->count(),
-                'open_bugs' => $bugs->count(),
-                'reviews' => $reviews->count(),
+                'open_bugs' => $openBugs,
+                'reviews' => $reviews,
                 'completed' => $taskChanges['rows']->where('to', TaskStatus::Done->label())->count(),
                 'created' => $taskChanges['rows']->where('created', true)->count(),
                 'bugs_reported' => $bugChanges['rows']->where('created', true)->count(),
                 'bugs_closed' => $bugChanges['rows']->where('to', TestPointStatus::Closed->label())->count(),
-                'merged' => $merged->count(),
+                'merged' => $merged,
             ],
             'pending' => [
                 'overdue' => $this->limit($overdue->map(fn (Task $t) => [
@@ -89,32 +83,11 @@ final class ProjectSummary
                     'days' => (int) abs($t->due_date->diffInDays($today)),
                 ])),
                 'due_soon' => $this->limit($dueSoon->map(fn (Task $t) => $this->taskRow($t))),
-                'bugs' => $this->limit($bugs->map(fn (TestPoint $b) => [
-                    'reference' => $b->reference(),
-                    'title' => $b->title,
-                    'status' => $b->status->label(),
-                    'assignee' => $b->assignee?->name,
-                    'url' => route('testing.points.show', [$project, $b]),
-                ])),
-                'reviews' => $this->limit($reviews->map(fn (MergeRequest $m) => [
-                    'reference' => $m->reference(),
-                    'title' => $m->title,
-                    'requester' => $m->requester?->name,
-                    'reviewer' => $m->reviewer?->name,
-                    'url' => route('projects.merge-requests.show', [$project, $m]),
-                ])),
             ],
             'changes' => [
                 'tasks' => $this->limit($taskChanges['rows']),
-                'bugs' => $this->limit($bugChanges['rows']),
-                'merged' => $this->limit($merged->map(fn (MergeRequest $m) => [
-                    'reference' => $m->reference(),
-                    'title' => $m->title,
-                    'by' => $m->mergedBy?->name,
-                    'url' => route('projects.merge-requests.show', [$project, $m]),
-                ])),
             ],
-            'changed' => $taskChanges['rows']->isNotEmpty() || $bugChanges['rows']->isNotEmpty() || $merged->isNotEmpty(),
+            'changed' => $taskChanges['rows']->isNotEmpty() || $bugChanges['rows']->isNotEmpty() || $merged > 0,
         ];
     }
 
