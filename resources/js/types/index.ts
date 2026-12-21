@@ -358,6 +358,8 @@ export interface TestPointSummary {
     task?: { id: number; reference: string; title: string } | null;
     last_tested_at: string | null;
     can_move?: boolean;
+    /** How many screenshots it has; sent by the board and list only. */
+    attachments_count?: number;
 }
 
 export interface TestPointDetail extends TestPointSummary {

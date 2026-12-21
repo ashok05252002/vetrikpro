@@ -24,34 +24,14 @@ class TestPointAttachmentController extends Controller
 
         $room = TestPointAttachment::MAX_PER_POINT - $testPoint->attachments()->count();
 
-        $request->validate([
-            'images' => ['required', 'array', 'min:1', 'max:'.max(1, $room)],
-            // `image` refuses SVG by default; `mimes` pins the formats; video never passes either.
-            'images.*' => ['file', 'image', 'mimes:'.implode(',', TestPointAttachment::MIMES), 'max:'.TestPointAttachment::MAX_KB],
-        ], [
-            'images.max' => $room <= 0
-                ? 'This testing point already has '.TestPointAttachment::MAX_PER_POINT.' images. Remove some first.'
-                : "You can add {$room} more image(s) to this testing point.",
-            'images.*.image' => 'Only images can be attached — no videos or documents.',
-            'images.*.mimes' => 'Use JPG, PNG, WebP or GIF.',
-            'images.*.max' => 'Each image must be 2 MB or smaller.',
-        ]);
+        $upload = TestPointAttachment::uploadRules($room);
+        $request->validate($upload['rules'], $upload['messages']);
 
         if ($room <= 0) {
             return back()->withErrors(['images' => 'This testing point already has '.TestPointAttachment::MAX_PER_POINT.' images.']);
         }
 
-        DB::transaction(function () use ($request, $testPoint) {
-            foreach ($request->file('images') as $image) {
-                $testPoint->attachments()->create([
-                    'file_path' => $image->store($testPoint->attachmentDirectory(), EmployeeDocument::DISK),
-                    'original_name' => $image->getClientOriginalName(),
-                    'mime_type' => $image->getMimeType() ?? 'image/png',
-                    'size' => (int) $image->getSize(),
-                    'uploaded_by' => $request->user()->id,
-                ]);
-            }
-        });
+        DB::transaction(fn () => $testPoint->attachImages($request->file('images'), $request->user()));
 
         $count = count($request->file('images'));
 

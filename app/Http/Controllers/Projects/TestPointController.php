@@ -52,7 +52,7 @@ class TestPointController extends Controller
         $this->authorize('view', $project);
 
         $view = $request->string('view')->value() === 'list' ? 'list' : 'board';
-        $base = $project->testPoints()->with(['assignee:id,name', 'creator:id,name', 'assigner:id,name', 'task:id,number,title', 'project:id,owner_id']);
+        $base = $project->testPoints()->with(['assignee:id,name', 'creator:id,name', 'assigner:id,name', 'task:id,number,title', 'project:id,owner_id'])->withCount('attachments');
         $viewer = $request->user();
 
         $payload = $view === 'board'
@@ -131,20 +131,27 @@ class TestPointController extends Controller
 
     public function store(TestPointRequest $request, Project $project): RedirectResponse
     {
-        $point = new TestPoint([...$request->validated(), 'project_id' => $project->id]);
+        $point = new TestPoint([...$request->safe()->except('images'), 'project_id' => $project->id]);
         $this->authorize('create', $point);
 
         $point->created_by = $request->user()->id;
         // A new bug has nobody yet, so naming anyone at all is an assignment.
         self::guardAssignment($request->user(), $point, $request->validated('assigned_to'), null);
 
-        // In a transaction so the TP number is allocated under lock.
-        DB::transaction(function () use ($point) {
+        $images = $request->file('images', []);
+
+        // In a transaction so the TP number is allocated under lock, and so a
+        // bug and its screenshots are saved together or not at all.
+        DB::transaction(function () use ($point, $images, $request) {
             $point->position = BoardOrdering::nextPosition($point, $point->status);
             $point->save();
+            $point->attachImages($images, $request->user());
         });
 
-        return back()->with('success', "{$point->reference()} “{$point->title}” created.");
+        $count = count($images);
+        $with = $count > 0 ? " with {$count} ".str('image')->plural($count) : '';
+
+        return back()->with('success', "{$point->reference()} “{$point->title}” created{$with}.");
     }
 
     public function update(TestPointRequest $request, Project $project, TestPoint $testPoint): RedirectResponse

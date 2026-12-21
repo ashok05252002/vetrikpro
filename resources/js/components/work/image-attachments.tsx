@@ -17,8 +17,8 @@ export interface ImageAttachment {
     can_delete: boolean;
 }
 
-const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const MAX_BYTES = 2 * 1024 * 1024;
+export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
 interface Props {
     attachments: ImageAttachment[];
@@ -45,8 +45,8 @@ export default function ImageAttachments({ attachments, uploadUrl, deleteUrl, ca
     const choose = (files: FileList | null) => {
         clearErrors();
         const list = Array.from(files ?? []);
-        const wrongType = list.find((f) => !ALLOWED.includes(f.type));
-        const tooBig = list.find((f) => f.size > MAX_BYTES);
+        const wrongType = list.find((f) => !ALLOWED_IMAGE_TYPES.includes(f.type));
+        const tooBig = list.find((f) => f.size > MAX_IMAGE_BYTES);
 
         if (wrongType) {
             setClientError(`“${wrongType.name}” isn’t an image. Only JPG, PNG, WebP or GIF — no videos or documents.`);
@@ -79,7 +79,7 @@ export default function ImageAttachments({ attachments, uploadUrl, deleteUrl, ca
                             ref={input}
                             type="file"
                             multiple
-                            accept={ALLOWED.join(',')}
+                            accept={ALLOWED_IMAGE_TYPES.join(',')}
                             className="hidden"
                             onChange={(e) => {
                                 choose(e.target.files);

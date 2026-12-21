@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class TestPoint extends Model
@@ -121,6 +123,29 @@ class TestPoint extends Model
     public function runResults(): HasMany
     {
         return $this->hasMany(TestRunResult::class)->latest('test_run_id');
+    }
+
+    /**
+     * Store evidence images on this point. Call inside a transaction: if a
+     * later step fails, `afterRollBack` removes the files already written, so
+     * a failed save never leaves orphans on disk.
+     *
+     * @param  array<int, UploadedFile>  $images
+     */
+    public function attachImages(array $images, User $by): void
+    {
+        foreach ($images as $image) {
+            $path = $image->store($this->attachmentDirectory(), EmployeeDocument::DISK);
+            DB::afterRollBack(fn () => Storage::disk(EmployeeDocument::DISK)->delete($path));
+
+            $this->attachments()->create([
+                'file_path' => $path,
+                'original_name' => $image->getClientOriginalName(),
+                'mime_type' => $image->getMimeType() ?? 'image/png',
+                'size' => (int) $image->getSize(),
+                'uploaded_by' => $by->id,
+            ]);
+        }
     }
 
     public function attachmentDirectory(): string

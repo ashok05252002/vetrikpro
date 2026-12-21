@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import ImagePicker from '@/components/work/image-picker';
 import ReferencePicker, { type Reference } from '@/components/work/reference-picker';
 import type { Option, TestPointDetail, User } from '@/types';
 import { useForm } from '@inertiajs/react';
@@ -42,7 +43,7 @@ export default function TestPointDialog({
     const editing = Boolean(point);
     const [task, setTask] = useState<Reference[]>([]);
 
-    const { data, setData, post, put, processing, errors, reset, clearErrors, transform } = useForm({
+    const { data, setData, post, put, processing, progress, errors, reset, clearErrors, transform } = useForm({
         title: '',
         steps: '',
         expected_result: '',
@@ -51,9 +52,15 @@ export default function TestPointDialog({
         priority: 'medium',
         assigned_to: UNASSIGNED,
         task_id: '' as string | number,
+        images: [] as File[],
     });
 
-    transform((payload) => ({ ...payload, assigned_to: payload.assigned_to === UNASSIGNED ? '' : payload.assigned_to }));
+    // Images only travel with a new bug; on edit they are added on the bug's own page.
+    transform(({ images, ...payload }) => ({
+        ...payload,
+        assigned_to: payload.assigned_to === UNASSIGNED ? '' : payload.assigned_to,
+        ...(editing ? {} : { images }),
+    }));
 
     // Refill whenever the dialog opens, so it never shows the previous point.
     useEffect(() => {
@@ -72,6 +79,7 @@ export default function TestPointDialog({
             priority: point?.priority ?? 'medium',
             assigned_to: point?.assigned_to ? String(point.assigned_to) : UNASSIGNED,
             task_id: point?.task_id ?? '',
+            images: [],
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open, point?.id, defaultStatus]);
@@ -89,7 +97,7 @@ export default function TestPointDialog({
         if (editing && point) {
             put(route('testing.points.update', [projectId, point.id]), done);
         } else {
-            post(route('testing.points.store', projectId), done);
+            post(route('testing.points.store', projectId), { ...done, forceFormData: data.images.length > 0 });
         }
     };
 
@@ -232,13 +240,33 @@ export default function TestPointDialog({
                             />
                             <InputError message={errors.task_id} />
                         </div>
+
+                        {!editing && (
+                            <div className="grid gap-2">
+                                <Label>
+                                    Screenshots <span className="text-muted-foreground">(optional)</span>
+                                </Label>
+                                <ImagePicker
+                                    value={data.images}
+                                    onChange={(files) => setData('images', files)}
+                                    disabled={processing}
+                                    error={errors.images ?? Object.entries(errors).find(([key]) => key.startsWith('images.'))?.[1]}
+                                />
+                            </div>
+                        )}
                     </div>
 
                     <DialogFooter>
                         <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
                             Cancel
                         </Button>
-                        <Button disabled={processing}>{editing ? 'Save changes' : 'Report bug'}</Button>
+                        <Button disabled={processing}>
+                            {processing && data.images.length > 0
+                                ? `Uploading… ${progress?.percentage ?? 0}%`
+                                : editing
+                                  ? 'Save changes'
+                                  : 'Report bug'}
+                        </Button>
                     </DialogFooter>
                 </form>
             </DialogContent>

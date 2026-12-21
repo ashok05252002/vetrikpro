@@ -12,7 +12,7 @@ import { AssigneeCell } from '@/components/work/work-people';
 import { useFormat } from '@/hooks/use-format';
 import type { BoardColumn, Option, Paginated, ProjectWorkspaceHeader, TestPointStatus, TestPointSummary, User } from '@/types';
 import { Link } from '@inertiajs/react';
-import { Plus } from 'lucide-react';
+import { Paperclip, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 export interface TestingPointsProps {
@@ -114,6 +114,15 @@ function TestPointList({
                                     <Link href={route('testing.points.show', [project.id, point.id])} className="font-medium hover:underline">
                                         {point.title}
                                     </Link>
+                                    {Boolean(point.attachments_count) && (
+                                        <span
+                                            className="text-muted-foreground ml-2 inline-flex items-center gap-0.5 align-middle text-xs"
+                                            title={`${point.attachments_count} image(s) attached`}
+                                        >
+                                            <Paperclip className="size-3" />
+                                            {point.attachments_count}
+                                        </span>
+                                    )}
                                 </TableCell>
                                 <TableCell>
                                     {point.can_move ? (

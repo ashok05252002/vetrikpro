@@ -60,6 +60,8 @@ final class Cards
             ...self::people($point),
             'task' => $point->task ? ['id' => $point->task->id, 'reference' => $point->task->reference(), 'title' => $point->task->title] : null,
             'last_tested_at' => $point->last_tested_at,
+            // Only where the caller counted them, so other screens pay no query.
+            ...(array_key_exists('attachments_count', $point->getAttributes()) ? ['attachments_count' => (int) $point->attachments_count] : []),
         ];
     }
 

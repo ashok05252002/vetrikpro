@@ -6,7 +6,7 @@ import type { TestPointSummary } from '@/types';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Link } from '@inertiajs/react';
-import { GripVertical, Link2 } from 'lucide-react';
+import { GripVertical, Link2, Paperclip } from 'lucide-react';
 
 export default function TestPointCard({
     point,
@@ -54,6 +54,16 @@ export default function TestPointCard({
                     <span className="text-muted-foreground inline-flex items-center gap-1 text-xs" title={`Verifies ${point.task.title}`}>
                         <Link2 className="size-3.5" />
                         <span className="font-mono">{point.task.reference}</span>
+                    </span>
+                )}
+
+                {Boolean(point.attachments_count) && (
+                    <span
+                        className="text-muted-foreground inline-flex items-center gap-1 text-xs"
+                        title={`${point.attachments_count} image(s) attached`}
+                    >
+                        <Paperclip className="size-3.5" />
+                        {point.attachments_count}
                     </span>
                 )}
 
