@@ -125,7 +125,7 @@ function Hero({ name, stats, orgWide }: { name: string; stats: Stats; orgWide: b
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                    <Button asChild className="bg-white text-indigo-700 shadow-sm hover:bg-white/90">
+                    <Button asChild className="text-primary bg-white shadow-sm hover:bg-white/90">
                         <Link href="/tasks">
                             <ListChecks className="size-4" /> My tasks
                         </Link>

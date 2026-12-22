@@ -30,7 +30,7 @@ export default function AuthBrandLayout({ children, title, description }: AuthLa
                 <span
                     aria-hidden
                     className="absolute -top-40 -left-40 size-[32rem] rounded-full opacity-40 blur-3xl"
-                    style={{ background: 'radial-gradient(circle, var(--hero-from), transparent 70%)' }}
+                    style={{ background: 'radial-gradient(circle, var(--sidebar-primary), transparent 70%)' }}
                 />
                 <span
                     aria-hidden
@@ -52,7 +52,7 @@ export default function AuthBrandLayout({ children, title, description }: AuthLa
                         {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
                             <li key={title} className="flex gap-4">
                                 <span className="bg-sidebar-accent border-sidebar-border flex size-10 shrink-0 items-center justify-center rounded-lg border">
-                                    <Icon className="size-5 text-indigo-300" />
+                                    <Icon className="size-5 text-[var(--nav-indigo)]" />
                                 </span>
                                 <div>
                                     <p className="font-medium text-white">{title}</p>

@@ -341,7 +341,7 @@ export function SignatureTab({ manifest, subject, brand }: { manifest: Manifest;
                         {field('email', 'Email', 'email')}
                     </Panel>
                     <div className="flex flex-wrap gap-2">
-                        <Button type="button" className="bg-[#627E3A] text-white hover:bg-[#566f33]" onClick={copy} disabled={!html}>
+                        <Button type="button" onClick={copy} disabled={!html}>
                             {copied ? <Check className="size-4" /> : <Copy className="size-4" />} Copy signature
                         </Button>
                         <Button type="button" variant="outline" onClick={downloadHtml} disabled={!html}>

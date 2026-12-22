@@ -59,7 +59,7 @@ function Norms({ norms, headers }: { norms: string[]; headers: string[] }) {
                         <span
                             key={h}
                             className={cn('flex-1 px-2 py-1.5 text-white', i > 0 && 'border-l border-white/30')}
-                            style={{ background: '#4f46e5' }}
+                            style={{ background: 'var(--primary)' }}
                         >
                             {h}
                         </span>

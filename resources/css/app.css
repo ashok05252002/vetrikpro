@@ -83,8 +83,10 @@
     --card-foreground: hsl(0, 0%, 3.9%);
     --popover: hsl(0, 0%, 100%);
     --popover-foreground: hsl(0, 0%, 3.9%);
-    /* Brand: indigo. White text on it is 6.3:1. */
-    --primary: #4f46e5;
+    /* Brand: Vetrik logo green (#9AC456) and ink (#0E1410). The logo green is
+     * too light for white text (2.0:1), so buttons use its deep leaf step
+     * #4A7023 (white text 5.8:1); the bright green is the sidebar accent. */
+    --primary: #4a7023;
     --primary-foreground: #ffffff;
     --secondary: hsl(0, 0%, 96.1%);
     --secondary-foreground: hsl(0, 0%, 9%);
@@ -96,7 +98,7 @@
     --destructive-foreground: hsl(0, 0%, 98%);
     --border: hsl(0, 0%, 92.8%);
     --input: hsl(0, 0%, 89.8%);
-    --ring: #6366f1;
+    --ring: #627e3a;
     --chart-1: hsl(12, 76%, 61%);
     --chart-2: hsl(173, 58%, 39%);
     --chart-3: hsl(197, 37%, 24%);
@@ -125,23 +127,23 @@
     --status-warning: #fab219;
     --status-serious: #ec835a;
     --status-critical: #d03b3b;
-    /* Sidebar: deep navy in both modes, active item in the brand colour.
-     * Foreground on the navy is 11:1; the active pill's white text 6.3:1. */
-    --sidebar-background: #111836;
-    --sidebar-foreground: #c7cde6;
-    --sidebar-primary: #4f46e5;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #1e2752;
+    /* Sidebar: logo ink in both modes, active item in the logo green with ink
+     * text (9.2:1). Foreground on the ink is 12:1. */
+    --sidebar-background: #0e1410;
+    --sidebar-foreground: #c9d3c4;
+    --sidebar-primary: #9ac456;
+    --sidebar-primary-foreground: #0e1410;
+    --sidebar-accent: #1a231b;
     --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #242d5a;
-    --sidebar-ring: #818cf8;
+    --sidebar-border: #232e24;
+    --sidebar-ring: #9ac456;
 
     /* Accent tones for icon chips on tiles and card headers. Decoration and
      * identity only — never a chart series, never a status. Each clears 3:1
      * against its own tint (lowest: amber 4.25:1). Amber and red are the status hues, used only
      * where the tile *is* a status (overdue, due soon); amber is stepped
      * darker here because the bright status amber is under 2:1 on white. */
-    --tone-indigo: #4f46e5;
+    --tone-indigo: #4a7023;
     --tone-violet: #7c3aed;
     --tone-sky: #0369a1;
     --tone-teal: #0f766e;
@@ -181,7 +183,7 @@
 
     /* Section icons on the navy sidebar, the same in both themes: the light
      * steps of each tone, all over 7:1 on #111836. */
-    --nav-indigo: #a5b4fc;
+    --nav-indigo: #c5e39a;
     --nav-violet: #c4b5fd;
     --nav-sky: #7dd3fc;
     --nav-teal: #5eead4;
@@ -194,8 +196,8 @@
     --nav-github: #e6edf3;
     --nav-git: #d2a8ff;
 
-    --hero-from: #4f46e5;
-    --hero-to: #7c3aed;
+    --hero-from: #0e1410;
+    --hero-to: #3f6119;
 }
 
 .dark {
@@ -205,8 +207,8 @@
     --card-foreground: hsl(0, 0%, 98%);
     --popover: hsl(0, 0%, 3.9%);
     --popover-foreground: hsl(0, 0%, 98%);
-    --primary: #4f46e5;
-    --primary-foreground: #ffffff;
+    --primary: #9ac456;
+    --primary-foreground: #0e1410;
     --secondary: hsl(0, 0%, 14.9%);
     --secondary-foreground: hsl(0, 0%, 98%);
     --muted: hsl(0, 0%, 6.9%);
@@ -217,7 +219,7 @@
     --destructive-foreground: hsl(0, 0%, 98%);
     --border: hsl(0, 0%, 14.9%);
     --input: hsl(0, 0%, 14.9%);
-    --ring: #818cf8;
+    --ring: #9ac456;
     --chart-1: hsl(220, 70%, 50%);
     --chart-2: hsl(160, 60%, 45%);
     --chart-3: hsl(30, 80%, 55%);
@@ -225,17 +227,17 @@
     --chart-5: hsl(340, 75%, 55%);
     /* A shade deeper than light mode so it still reads as its own panel
      * beside the near-black content area. */
-    --sidebar-background: #0d1330;
-    --sidebar-foreground: #c7cde6;
-    --sidebar-primary: #4f46e5;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #1a2249;
+    --sidebar-background: #090d0a;
+    --sidebar-foreground: #c9d3c4;
+    --sidebar-primary: #9ac456;
+    --sidebar-primary-foreground: #0e1410;
+    --sidebar-accent: #162017;
     --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #1f2852;
-    --sidebar-ring: #818cf8;
+    --sidebar-border: #1c261d;
+    --sidebar-ring: #9ac456;
 
     /* Tones re-stepped lighter for the dark card, not reused. */
-    --tone-indigo: #a5b4fc;
+    --tone-indigo: #b5d98a;
     --tone-violet: #c4b5fd;
     --tone-sky: #7dd3fc;
     --tone-teal: #5eead4;
@@ -258,8 +260,8 @@
     --gh-branch-bg: #121d2f;
     --gh-branch-fg: #58a6ff;
 
-    --hero-from: #4338ca;
-    --hero-to: #6d28d9;
+    --hero-from: #0e1410;
+    --hero-to: #2f4a14;
 
     /* Dark is SELECTED, not flipped: the same blue ramp re-stepped for the dark
      * surface (#0a0a0a), where more progress reads as more luminous. Validated

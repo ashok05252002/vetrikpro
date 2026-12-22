@@ -333,7 +333,6 @@ export function DownloadButton({
         <Button
             type="button"
             variant={variant}
-            className={cn(variant === 'default' && 'bg-[#627E3A] text-white hover:bg-[#566f33]')}
             disabled={busy}
             onClick={async () => {
                 setBusy(true);
