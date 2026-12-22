@@ -233,8 +233,12 @@ export default function DocumentTypes({ types, can }: Props) {
                         <TableRow>
                             {can.edit && <TableHead className="w-20">Order</TableHead>}
                             <TableHead>Document</TableHead>
-                            <TableHead className="w-28 text-center">Required</TableHead>
-                            <TableHead className="w-24 text-center">States pay</TableHead>
+                            <TableHead className="w-28 text-center" data-tip="New employees must upload this to finish onboarding">
+                                Required
+                            </TableHead>
+                            <TableHead className="w-24 text-center" data-tip="Holds salary details, so only roles allowed to see pay can open it">
+                                States pay
+                            </TableHead>
                             <TableHead className="w-24 text-center">Active</TableHead>
                             <TableHead className="hidden w-28 md:table-cell">Uploaded</TableHead>
                             <TableHead className="w-24 text-right">Actions</TableHead>
@@ -280,7 +284,10 @@ export default function DocumentTypes({ types, can }: Props) {
                                     </div>
                                     {type.description && <p className="text-muted-foreground text-xs">{type.description}</p>}
                                 </TableCell>
-                                <TableCell className="text-center">
+                                <TableCell
+                                    className="text-center"
+                                    data-tip={type.is_system ? 'Needed for onboarding, so it cannot be changed' : undefined}
+                                >
                                     <Checkbox
                                         aria-label={`${type.name} is required`}
                                         checked={type.is_required}
@@ -288,7 +295,10 @@ export default function DocumentTypes({ types, can }: Props) {
                                         onCheckedChange={(c) => toggle(type, 'is_required', c === true)}
                                     />
                                 </TableCell>
-                                <TableCell className="text-center">
+                                <TableCell
+                                    className="text-center"
+                                    data-tip={can.edit && !can.statesPay ? 'Only a role that can see salaries can change this' : undefined}
+                                >
                                     <Checkbox
                                         aria-label={`${type.name} states pay`}
                                         checked={type.states_pay}

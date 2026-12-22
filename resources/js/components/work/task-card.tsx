@@ -53,7 +53,10 @@ export default function TaskCard({ task, draggable = true, overlay = false }: Pr
                 <PriorityBadge priority={task.priority} />
 
                 {task.due_date && (
-                    <span className={cn('text-xs', task.is_overdue ? 'text-destructive font-medium' : 'text-muted-foreground')}>
+                    <span
+                        data-tip={`Due ${format.date(task.due_date)}`}
+                        className={cn('text-xs', task.is_overdue ? 'text-destructive font-medium' : 'text-muted-foreground')}
+                    >
                         {format.due(task.due_date)}
                     </span>
                 )}

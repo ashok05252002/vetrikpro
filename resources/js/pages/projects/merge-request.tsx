@@ -206,9 +206,11 @@ function CommentBox({ project, mr }: { project: ProjectWorkspaceHeader; mr: Merg
             <Textarea id="mr-comment" rows={3} value={data.note} onChange={(e) => setData('note', e.target.value)} placeholder="Add a comment…" />
             <InputError message={errors.note} />
             <div className="flex justify-end">
-                <Button size="sm" disabled={processing || data.note.trim() === ''}>
-                    Comment
-                </Button>
+                <span className="inline-flex" data-tip={data.note.trim() === '' ? 'Write a comment first' : undefined}>
+                    <Button size="sm" disabled={processing || data.note.trim() === ''}>
+                        Comment
+                    </Button>
+                </span>
             </div>
         </form>
     );

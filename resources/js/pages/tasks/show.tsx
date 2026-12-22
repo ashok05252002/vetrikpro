@@ -71,7 +71,7 @@ export default function ShowTask({ task, statuses, priorities, assignees, can }:
                     <div className="min-w-0 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                             {task.project && (
-                                <Link href={route('projects.show', task.project.id)}>
+                                <Link href={route('projects.show', task.project.id)} data-tip={`Project: ${task.project.name}`}>
                                     <Badge variant="outline" className="font-mono text-[10px]">
                                         {task.project.code}
                                     </Badge>
@@ -192,9 +192,11 @@ export default function ShowTask({ task, statuses, priorities, assignees, can }:
                                         required
                                     />
                                     <InputError message={errors.body} />
-                                    <Button size="sm" disabled={processing || data.body.trim() === ''}>
-                                        Comment
-                                    </Button>
+                                    <span className="inline-flex" data-tip={data.body.trim() === '' ? 'Write a comment first' : undefined}>
+                                        <Button size="sm" disabled={processing || data.body.trim() === ''}>
+                                            Comment
+                                        </Button>
+                                    </span>
                                 </form>
                             </CardContent>
                         </Card>
@@ -240,7 +242,12 @@ export default function ShowTask({ task, statuses, priorities, assignees, can }:
                                     </Field>
 
                                     <Field label="Due">
-                                        <span className={cn(task.is_overdue && 'text-destructive font-medium')}>{format.due(task.due_date)}</span>
+                                        <span
+                                            data-tip={task.due_date ? `Due ${format.date(task.due_date)}` : undefined}
+                                            className={cn(task.is_overdue && 'text-destructive font-medium')}
+                                        >
+                                            {format.due(task.due_date)}
+                                        </span>
                                     </Field>
 
                                     <Field label="Created by">{task.creator?.name ?? '—'}</Field>

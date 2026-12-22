@@ -91,9 +91,11 @@ export default function SummaryRecipientsCard({ project, summary }: { project: P
                         onChange={(e) => setData({ user_id: '', email: e.target.value })}
                         aria-label="Email address"
                     />
-                    <Button type="submit" disabled={processing || (!data.user_id && !data.email.trim())}>
-                        Add
-                    </Button>
+                    <span className="inline-flex" data-tip={!data.user_id && !data.email.trim() ? 'Pick a member or type an email first' : undefined}>
+                        <Button type="submit" disabled={processing || (!data.user_id && !data.email.trim())}>
+                            Add
+                        </Button>
+                    </span>
                 </form>
                 <InputError message={errors.email ?? errors.user_id} />
             </CardContent>

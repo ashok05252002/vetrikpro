@@ -54,7 +54,7 @@ export default function TestingLayout({ project, counts, tab, actions, crumbs = 
                     description={`Testing · Owner: ${project.owner?.name ?? 'Unassigned'}`}
                     action={
                         <div className="flex flex-wrap items-center gap-2">
-                            <Badge variant="outline" className="font-mono text-[10px]">
+                            <Badge variant="outline" className="font-mono text-[10px]" data-tip="Project code">
                                 {project.code}
                             </Badge>
                             <Button asChild variant="outline" size="sm">

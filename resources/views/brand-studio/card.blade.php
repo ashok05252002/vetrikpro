@@ -30,8 +30,8 @@
     <header><img src="/brand-assets/logos/vetrik-logo-horizontal-white.svg" alt="Vetrik"></header>
     <div class="photo">
         @if ($photoUrl)
-            {{-- The position chosen in Brand Studio: pan in radii (50% of the circle), then zoom. --}}
-            <img src="{{ $photoUrl }}" alt="{{ $person['name'] }}" style="transform: translate({{ round($photoAdjust['dx'] * 50, 3) }}%, {{ round($photoAdjust['dy'] * 50, 3) }}%) scale({{ round($photoAdjust['zoom'], 4) }})">
+            {{-- The position chosen in Brand Studio, worked out in BrandStudio::cardPhotoStyle; centred if the photo's size is unknown. --}}
+            <img src="{{ $photoUrl }}" alt="{{ $person['name'] }}" @if ($photoStyle) class="placed" style="{{ $photoStyle }}" @endif>
         @else
             {{ $initials }}
         @endif

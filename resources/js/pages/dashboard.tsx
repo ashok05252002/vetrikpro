@@ -267,7 +267,10 @@ export default function Dashboard({ stats, taskPipeline, pipelineOrgWide, myTask
                                         <span className="text-muted-foreground w-12 shrink-0 font-mono text-xs">{task.reference}</span>
                                         <span className="min-w-0 flex-1 truncate text-sm font-medium">{task.title}</span>
                                         {task.project?.code && (
-                                            <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[11px]">
+                                            <span
+                                                data-tip={task.project.name}
+                                                className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[11px]"
+                                            >
                                                 {task.project.code}
                                             </span>
                                         )}

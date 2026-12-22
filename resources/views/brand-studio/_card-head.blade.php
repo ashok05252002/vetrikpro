@@ -13,7 +13,9 @@
     header { background: var(--ink); padding: 28px 24px 84px; text-align: center; border-bottom: 6px solid var(--green); }
     header img { height: 34px; }
     .photo { width: 148px; height: 148px; border-radius: 50%; margin: -78px auto 0; border: 5px solid #fff; box-shadow: 0 0 0 3px var(--green); background: var(--mist); overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: 'League Spartan', sans-serif; font-size: 52px; font-weight: 700; color: var(--leaf); }
+    .photo { position: relative; }
     .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo img.placed { position: absolute; max-width: none; object-fit: fill; }
     main { padding: 18px 24px 28px; text-align: center; flex: 1; }
     h1 { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; margin: 10px 0 6px; overflow-wrap: anywhere; }
     .role { color: var(--leaf); font-weight: 600; font-size: 16px; margin: 0; }

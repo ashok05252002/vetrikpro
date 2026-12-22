@@ -72,7 +72,7 @@ export default function ProjectWorkspaceLayout({ project, tab, actions, crumbs =
                     description={meta.join(' · ')}
                     action={
                         <div className="flex flex-wrap items-center gap-2">
-                            <Badge variant="outline" className="font-mono text-[10px]">
+                            <Badge variant="outline" className="font-mono text-[10px]" data-tip="Project code">
                                 {project.code}
                             </Badge>
                             {can('projects.edit') && (

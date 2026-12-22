@@ -59,9 +59,11 @@ export default function MergeAccessCard({ projectId, access, canManage }: { proj
                                 ))}
                             </SelectContent>
                         </Select>
-                        <Button size="sm" disabled={!pick || busy} onClick={() => setRole(Number(pick), 'dev_admin')}>
-                            Grant
-                        </Button>
+                        <span className="inline-flex" data-tip={!pick ? 'Pick a person first' : undefined}>
+                            <Button size="sm" disabled={!pick || busy} onClick={() => setRole(Number(pick), 'dev_admin')}>
+                                Grant
+                            </Button>
+                        </span>
                     </div>
                 )}
             </div>

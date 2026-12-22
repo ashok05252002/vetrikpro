@@ -1,4 +1,5 @@
 import FlashMessages from '@/components/admin/flash-messages';
+import AutoTooltip from '@/components/auto-tooltip';
 import Toaster from '@/components/ui/toaster';
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
 import { type BreadcrumbItem } from '@/types';
@@ -13,5 +14,6 @@ export default ({ children, breadcrumbs, ...props }: AppLayoutProps) => (
         {children}
         <FlashMessages />
         <Toaster />
+        <AutoTooltip />
     </AppLayoutTemplate>
 );

@@ -34,8 +34,27 @@ class DigitalCardController extends Controller
             'person' => $this->publicPerson($employee, $fields),
             'photoUrl' => $employee->photo_path ? route('card.photo', [$slug, 'v' => substr(md5($employee->photo_path), 0, 8)]) : null,
             'cardUrl' => $fields['cardUrl'],
-            'photoAdjust' => $fields['photoAdjust'],
+            'photoStyle' => $this->photoStyle($employee, $fields['photoAdjust']),
         ]);
+    }
+
+    /**
+     * The photo's place in the card's circle. Needs the photo's real shape:
+     * a portrait or landscape photo pans inside the circle, which a square
+     * crop (object-fit) cannot show.
+     *
+     * @param  array{zoom: float, dx: float, dy: float}  $adjust
+     */
+    private function photoStyle(Employee $employee, array $adjust): ?string
+    {
+        $disk = Storage::disk(Employee::PHOTO_DISK);
+        if (! $employee->photo_path || ! $disk->exists($employee->photo_path)) {
+            return null;
+        }
+
+        $size = @getimagesize($disk->path($employee->photo_path));
+
+        return $size ? BrandStudio::cardPhotoStyle((int) $size[0], (int) $size[1], $adjust) : null;
     }
 
     public function photo(string $slug): StreamedResponse

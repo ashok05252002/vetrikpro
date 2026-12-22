@@ -174,6 +174,7 @@ export default function TasksIndex({ tasks, statuses, priorities, filters, canSe
                                             {task.project && (
                                                 <Link
                                                     href={route('projects.show', task.project.id)}
+                                                    data-tip={task.project.name}
                                                     className="text-muted-foreground text-sm hover:underline"
                                                 >
                                                     {task.project.code}
@@ -201,6 +202,7 @@ export default function TasksIndex({ tasks, statuses, priorities, filters, canSe
                                             {task.creator?.name ?? '—'}
                                         </TableCell>
                                         <TableCell
+                                            data-tip={task.due_date ? `Due ${format.date(task.due_date)}` : undefined}
                                             className={cn(
                                                 'text-right text-sm',
                                                 task.is_overdue ? 'text-destructive font-medium' : 'text-muted-foreground',

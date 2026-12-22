@@ -180,8 +180,10 @@ class BrandStudioTest extends TestCase
 
         $this->actingAs($user)->put(route('brand-studio.photo.position', $employee), ['adjust' => ['zoom' => 9]])->assertSessionHasErrors('adjust.zoom');
 
-        // The public card draws the photo in that position.
-        $this->get(route('card.show', $employee->fresh()->cardSlug()))->assertSee('translate(-25%, 12.5%) scale(2)', false);
+        // The public card draws the photo in that position, at the photo's own
+        // shape (600 × 800 at zoom 2 = 200% × 266.667% of the circle).
+        $this->get(route('card.show', $employee->fresh()->cardSlug()))
+            ->assertSee('class="placed" style="left: -75%; top: -70.833%; width: 200%; height: 266.667%"', false);
 
         // Someone else's photo position is not theirs to change.
         $other = $this->employeeUser();

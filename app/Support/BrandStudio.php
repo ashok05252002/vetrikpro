@@ -97,6 +97,34 @@ final class BrandStudio
         ];
     }
 
+    /**
+     * Inline CSS that puts the photo inside the public card's circle exactly
+     * where Brand Studio draws it (engine.ts photoPlacement): zoom 1 = the
+     * photo, at its own shape, just covers the circle; the pan is in radii
+     * and clamped so the circle stays covered. Sizes and offsets are in % of
+     * the circle, so the CSS does not depend on the circle's pixel size.
+     * Null when the photo's size is unknown: the card then shows it centred.
+     *
+     * @param  array{zoom: float, dx: float, dy: float}  $adjust
+     */
+    public static function cardPhotoStyle(int $width, int $height, array $adjust): ?string
+    {
+        if ($width <= 0 || $height <= 0) {
+            return null;
+        }
+
+        // In units of the circle's diameter: r = 0.5.
+        $scale = max(1 / $width, 1 / $height) * max(1, $adjust['zoom']);
+        $w = $width * $scale;
+        $h = $height * $scale;
+        $dx = max(-($w - 1), min($w - 1, $adjust['dx']));
+        $dy = max(-($h - 1), min($h - 1, $adjust['dy']));
+        $pct = fn (float $n) => round($n * 100, 3).'%';
+
+        return 'left: '.$pct(0.5 + $dx * 0.5 - $w / 2).'; top: '.$pct(0.5 + $dy * 0.5 - $h / 2)
+            .'; width: '.$pct($w).'; height: '.$pct($h);
+    }
+
     /** @return array<string, bool> */
     public static function cardVisibility(Employee $employee): array
     {
