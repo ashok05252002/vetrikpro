@@ -17,6 +17,7 @@ const workNavItems: NavItem[] = [
     { title: 'Projects', url: '/projects', ...s('projects') },
     { title: 'Testing', url: '/testing', ...s('testing') },
     { title: 'Merge requests', url: '/merge-requests', ...s('git') },
+    { title: 'Brand Studio', url: '/brand-studio/profile', ...s('brand'), match: ['/brand-studio'] },
 ];
 
 /** Each admin entry appears only for the permission its routes check. */

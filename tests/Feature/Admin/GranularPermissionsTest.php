@@ -86,10 +86,12 @@ class GranularPermissionsTest extends TestCase
         $hr = User::factory()->hr()->create();
 
         // Plus employees.promote, granted to HR on its own when promotions arrived,
-        // and employees.salary when pay got its own permission.
+        // employees.salary when pay got its own permission, and
+        // brand_studio.manage when Brand Studio arrived.
         $this->assertSame([
             'employees.view', 'employees.create', 'employees.edit', 'employees.delete', 'employees.onboard', 'employees.salary', 'employees.promote',
             'documents.view', 'documents.create', 'documents.delete',
+            'brand_studio.manage',
             'departments.view', 'departments.create', 'departments.edit', 'departments.delete',
             'designations.view', 'designations.create', 'designations.edit', 'designations.delete',
             'projects.view', 'projects.create', 'projects.edit', 'projects.delete',

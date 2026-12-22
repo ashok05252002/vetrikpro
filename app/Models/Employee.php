@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Employee extends Model
 {
@@ -61,6 +62,9 @@ class Employee extends Model
             'onboarding_submitted_at' => 'datetime',
             'onboarding_completed_at' => 'datetime',
             'archived_at' => 'datetime',
+            'id_valid_till' => 'date:Y-m-d',
+            'card_public' => 'array',
+            'photo_adjust' => 'array',
         ];
     }
 
@@ -68,7 +72,10 @@ class Employee extends Model
     {
         // Document rows go by cascade, which fires no model events, so the
         // files are removed here, once, for the whole folder.
-        static::deleted(fn (Employee $employee) => $employee->purgeDocumentFiles());
+        static::deleted(function (Employee $employee) {
+            $employee->purgeDocumentFiles();
+            $employee->deletePhoto();
+        });
     }
 
     public function user(): BelongsTo
@@ -154,6 +161,43 @@ class Employee extends Model
     public function purgeDocumentFiles(): void
     {
         Storage::disk(EmployeeDocument::DISK)->deleteDirectory(EmployeeDocument::directoryFor($this->id));
+    }
+
+    /** Brand Studio photo, on the private disk. */
+    public const PHOTO_DISK = 'local';
+
+    public function deletePhoto(): void
+    {
+        if ($this->photo_path) {
+            Storage::disk(self::PHOTO_DISK)->delete($this->photo_path);
+        }
+    }
+
+    /** Still with the company: login active and not archived. */
+    public function isActiveStaff(): bool
+    {
+        return $this->archived_at === null && (bool) $this->user?->is_active;
+    }
+
+    /**
+     * The public card's address, made once and then kept, e.g. "maria-k7q2".
+     * Readable, but not guessable from the database id.
+     */
+    public function cardSlug(): string
+    {
+        if ($this->card_slug) {
+            return $this->card_slug;
+        }
+
+        $first = Str::slug(Str::before(trim((string) $this->user?->name), ' ')) ?: 'card';
+
+        do {
+            $slug = Str::limit($first, 40, '').'-'.Str::lower(Str::random(4));
+        } while (static::query()->where('card_slug', $slug)->exists());
+
+        $this->forceFill(['card_slug' => $slug])->saveQuietly();
+
+        return $slug;
     }
 
     public function department(): BelongsTo

@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "brand": {
+    "colors": {
+      "green": "#9AC456",
+      "ink": "#0E1410",
+      "leaf": "#627E3A",
+      "moss": "#5B6B57",
+      "line": "#D9E3CC",
+      "mist": "#F2F7EA",
+      "white": "#FFFFFF",
+      "greyText": "#CFD0CF"
+    },
+    "fonts": {
+      "heading": {
+        "family": "League Spartan",
+        "files": {
+          "600": "fonts/LeagueSpartan-SemiBold.ttf",
+          "700": "fonts/LeagueSpartan-Bold.ttf",
+          "800": "fonts/LeagueSpartan-ExtraBold.ttf"
+        }
+      },
+      "body": {
+        "family": "Inter",
+        "files": {
+          "400": "fonts/Inter-Regular.otf",
+          "500": "fonts/Inter-Medium.otf",
+          "600": "fonts/Inter-SemiBold.otf",
+          "700": "fonts/Inter-Bold.otf"
+        }
+      }
+    },
+    "company": {
+      "name": "Vetrik Solution Private Limited",
+      "website": "www.vetrik.in",
+      "phone": "+91 63826 25776",
+      "email": "support@vetrik.in",
+      "address": "22, Muthalimar Street, Krishnankovil, Nagercoil, Kanyakumari, Tamil Nadu – 629001",
+      "cin": "U62011TN2026PTC198452"
+    }
+  },
+  "units": "All x, y, r, width, height and fontSize values are pixels at the template's native size. Text 'y' is the TOP of the text box. 'align' is relative to x: left = box starts at x, center = box centred on x, right = box ends at x. A 'stack' layer lays its items top-to-bottom starting at its y, each item's top = previous item's bottom + gap (so a 2-line name pushes the lines below it down). Text fit rule: first shrink the font from fontSize toward minFontSize to fit ONE line inside maxWidth; only if it still does not fit, wrap onto up to maxLines lines at the largest size where every line fits.",
+  "fields": {
+    "fullName": "Employee full name",
+    "designation": "Job title",
+    "employeeCode": "e.g. VSPL-0001",
+    "bloodGroup": "e.g. O+",
+    "phone": "Employee phone",
+    "email": "Employee work email",
+    "emergencyContact": "Name · phone",
+    "dateOfJoining": "DD MMM YYYY",
+    "validTill": "DD MMM YYYY",
+    "cardUrl": "Public digital visiting card URL",
+    "photo": "Employee photo (user can pan/zoom)"
+  },
+  "templates": [
+    {
+      "id": "profile-frame-team",
+      "name": "Profile picture · TEAM VETRIK",
+      "category": "profile",
+      "size": [
+        1080,
+        1080
+      ],
+      "export": {
+        "format": "png",
+        "filename": "{fullName}-vetrik-profile.png"
+      },
+      "layers": [
+        {
+          "type": "fill",
+          "color": "#F2F7EA"
+        },
+        {
+          "type": "photo",
+          "field": "photo",
+          "shape": "circle",
+          "cx": 540,
+          "cy": 540,
+          "r": 512,
+          "userAdjust": true
+        },
+        {
+          "type": "image",
+          "src": "templates/profile-frame/team.png",
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "id": "profile-frame-hiring",
+      "name": "Profile picture · WE'RE HIRING",
+      "category": "profile",
+      "size": [
+        1080,
+        1080
+      ],
+      "export": {
+        "format": "png",
+        "filename": "{fullName}-vetrik-hiring.png"
+      },
+      "layers": [
+        {
+          "type": "fill",
+          "color": "#F2F7EA"
+        },
+        {
+          "type": "photo",
+          "field": "photo",
+          "shape": "circle",
+          "cx": 540,
+          "cy": 540,
+          "r": 512,
+          "userAdjust": true
+        },
+        {
+          "type": "image",
+          "src": "templates/profile-frame/hiring.png",
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "id": "id-card",
+      "name": "Employee ID card",
+      "category": "print",
+      "size": [
+        638,
+        1016
+      ],
+      "print": {
+        "widthMm": 54,
+        "heightMm": 86,
+        "dpi": 300,
+        "note": "CR80 portrait. Export one PDF with page 1 = front, page 2 = back, each exactly 54 x 86 mm."
+      },
+      "variants": [
+        "dark",
+        "light"
+      ],
+      "export": {
+        "format": "pdf+png",
+        "filename": "{fullName}-vetrik-id-card"
+      },
+      "sides": {
+        "front": {
+          "layers": [
+            {
+              "type": "image",
+              "src": "templates/id-card/front-{variant}.png",
+              "x": 0,
+              "y": 0,
+              "width": 638,
+              "height": 1016
+            },
+            {
+              "type": "photo",
+              "field": "photo",
+              "shape": "circle",
+              "cx": 319,
+              "cy": 470,
+              "r": 139,
+              "userAdjust": true
+            },
+            {
+              "type": "stack",
+              "x": 319,
+              "y": 650,
+              "align": "center",
+              "items": [
+                {
+                  "type": "text",
+                  "field": "fullName",
+                  "maxWidth": 560,
+                  "font": "heading",
+                  "weight": 700,
+                  "fontSize": 46,
+                  "minFontSize": 30,
+                  "color": "#0E1410",
+                  "maxLines": 2,
+                  "lineHeight": 1.1,
+                  "gapAfter": 12
+                },
+                {
+                  "type": "text",
+                  "field": "designation",
+                  "maxWidth": 560,
+                  "font": "body",
+                  "weight": 600,
+                  "fontSize": 28,
+                  "minFontSize": 20,
+                  "color": "#627E3A",
+                  "maxLines": 1,
+                  "gapAfter": 26
+                },
+                {
+                  "type": "text",
+                  "template": "EMP ID  {employeeCode}",
+                  "maxWidth": 560,
+                  "font": "body",
+                  "weight": 600,
+                  "fontSize": 22,
+                  "color": "#0E1410",
+                  "maxLines": 1,
+                  "gapAfter": 8
+                },
+                {
+                  "type": "text",
+                  "template": "BLOOD GROUP  {bloodGroup}",
+                  "maxWidth": 560,
+                  "font": "body",
+                  "weight": 600,
+                  "fontSize": 22,
+                  "color": "#0E1410",
+                  "maxLines": 1,
+                  "hideIfEmpty": "bloodGroup",
+                  "gapAfter": 10
+                }
+              ]
+            }
+          ]
+        },
+        "back": {
+          "layers": [
+            {
+              "type": "image",
+              "src": "templates/id-card/back-{variant}.png",
+              "x": 0,
+              "y": 0,
+              "width": 638,
+              "height": 1016
+            },
+            {
+              "type": "text",
+              "text": "PHONE",
+              "x": 50,
+              "y": 190,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 15,
+              "color": "#5B6B57",
+              "letterSpacing": 1.5
+            },
+            {
+              "type": "text",
+              "field": "phone",
+              "x": 50,
+              "y": 214,
+              "maxWidth": 538,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 24,
+              "color": "#0E1410",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "text": "EMERGENCY CONTACT",
+              "x": 50,
+              "y": 286,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 15,
+              "color": "#5B6B57",
+              "letterSpacing": 1.5
+            },
+            {
+              "type": "text",
+              "field": "emergencyContact",
+              "x": 50,
+              "y": 310,
+              "maxWidth": 538,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 24,
+              "minFontSize": 18,
+              "color": "#0E1410",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "text": "DATE OF JOINING",
+              "x": 50,
+              "y": 382,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 15,
+              "color": "#5B6B57",
+              "letterSpacing": 1.5
+            },
+            {
+              "type": "text",
+              "field": "dateOfJoining",
+              "x": 50,
+              "y": 406,
+              "maxWidth": 538,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 24,
+              "color": "#0E1410",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "text": "VALID TILL",
+              "x": 50,
+              "y": 478,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 15,
+              "color": "#5B6B57",
+              "letterSpacing": 1.5
+            },
+            {
+              "type": "text",
+              "field": "validTill",
+              "x": 50,
+              "y": 502,
+              "maxWidth": 538,
+              "font": "body",
+              "weight": 700,
+              "fontSize": 24,
+              "color": "#0E1410",
+              "maxLines": 1
+            },
+            {
+              "type": "qr",
+              "field": "cardUrl",
+              "x": 58,
+              "y": 798,
+              "size": 154,
+              "color": "#0E1410",
+              "background": "#FFFFFF",
+              "errorCorrection": "M"
+            },
+            {
+              "type": "image",
+              "field": "authorisedSignature",
+              "x": 328,
+              "y": 846,
+              "width": 260,
+              "height": 80,
+              "fit": "contain",
+              "optional": true,
+              "note": "Admin uploads one signature image (transparent PNG) in Brand Studio settings."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "post-new-team-member",
+      "name": "Post · Welcome new team member",
+      "category": "social",
+      "size": [
+        1080,
+        1350
+      ],
+      "adminOnly": true,
+      "export": {
+        "format": "png",
+        "filename": "welcome-{fullName}.png"
+      },
+      "layers": [
+        {
+          "type": "image",
+          "src": "templates/posts/new-team-member.png",
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "photo",
+          "field": "photo",
+          "shape": "circle",
+          "cx": 540,
+          "cy": 690,
+          "r": 272,
+          "userAdjust": true
+        },
+        {
+          "type": "text",
+          "field": "fullName",
+          "x": 540,
+          "y": 1000,
+          "maxWidth": 920,
+          "align": "center",
+          "font": "heading",
+          "weight": 800,
+          "fontSize": 66,
+          "minFontSize": 44,
+          "color": "#FFFFFF",
+          "maxLines": 1
+        },
+        {
+          "type": "text",
+          "field": "designation",
+          "x": 540,
+          "y": 1086,
+          "maxWidth": 920,
+          "align": "center",
+          "font": "body",
+          "weight": 600,
+          "fontSize": 34,
+          "color": "#9AC456",
+          "maxLines": 1
+        }
+      ]
+    },
+    {
+      "id": "post-i-joined",
+      "name": "Post · I've joined Team Vetrik",
+      "category": "social",
+      "size": [
+        1080,
+        1350
+      ],
+      "export": {
+        "format": "png",
+        "filename": "{fullName}-joined-vetrik.png"
+      },
+      "layers": [
+        {
+          "type": "image",
+          "src": "templates/posts/i-joined.png",
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "photo",
+          "field": "photo",
+          "shape": "circle",
+          "cx": 300,
+          "cy": 470,
+          "r": 212,
+          "userAdjust": true
+        },
+        {
+          "type": "stack",
+          "x": 580,
+          "y": 400,
+          "align": "left",
+          "items": [
+            {
+              "type": "text",
+              "field": "fullName",
+              "maxWidth": 440,
+              "font": "heading",
+              "weight": 700,
+              "fontSize": 50,
+              "minFontSize": 34,
+              "color": "#FFFFFF",
+              "maxLines": 2,
+              "lineHeight": 1.05,
+              "gapAfter": 14
+            },
+            {
+              "type": "text",
+              "field": "designation",
+              "maxWidth": 440,
+              "font": "body",
+              "weight": 600,
+              "fontSize": 30,
+              "color": "#9AC456",
+              "maxLines": 2,
+              "lineHeight": 1.2
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "template": "Excited to start as {designation} at Vetrik. Looking forward to building great software with this team.",
+          "editable": true,
+          "x": 80,
+          "y": 1000,
+          "maxWidth": 900,
+          "align": "left",
+          "font": "body",
+          "weight": 400,
+          "fontSize": 30,
+          "color": "#CFD0CF",
+          "maxLines": 4,
+          "lineHeight": 1.4
+        }
+      ]
+    },
+    {
+      "id": "email-signature",
+      "name": "Email signature",
+      "category": "email",
+      "kind": "html",
+      "variants": [
+        "dark",
+        "light"
+      ],
+      "templateFile": "templates/email-signature/signature.html",
+      "assets": {
+        "banner-dark": "templates/email-signature/banner-dark.gif",
+        "banner-light": "templates/email-signature/banner-light.png"
+      },
+      "note": "Banner images must be served from a public HTTPS URL (the app's own /brand-assets/ route). Output: rendered HTML with a Copy button (copies as rich text) and a Download .html button."
+    }
+  ],
+  "downloads": {
+    "note": "Static files shown in a Downloads tab, grouped by folder name.",
+    "folders": [
+      "downloads/logos",
+      "downloads/meeting-backgrounds",
+      "downloads/wallpapers",
+      "downloads/linkedin",
+      "downloads/guides"
+    ]
+  }
+}

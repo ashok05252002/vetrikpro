@@ -1,0 +1,6 @@
+# Brand Studio assets: public (email banners must load without a login) and
+# long-cached. On nginx the same is done in the site config; see docs/brand-studio.md.
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=2592000"
+</IfModule>
+Options -Indexes

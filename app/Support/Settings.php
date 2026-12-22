@@ -53,6 +53,12 @@ class Settings
             'company.logo_dark' => ['type' => 'string', 'default' => '', 'group' => 'branding'],
             'company.favicon' => ['type' => 'string', 'default' => '', 'group' => 'branding'],
 
+            // Brand Studio. The signatory image is a path on the private `local`
+            // disk; `templates` lists the template ids switched off.
+            'brand.signature' => ['type' => 'string', 'default' => '', 'group' => 'brand'],
+            'brand.default_variant' => ['type' => 'string', 'default' => 'dark', 'group' => 'brand'],
+            'brand.disabled_templates' => ['type' => 'array', 'default' => [], 'group' => 'brand'],
+
             /*
              * Display-only regional settings. These deliberately do NOT touch
              * config('app.timezone'): timestamps are stored in the app timezone,

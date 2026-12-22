@@ -13,6 +13,7 @@ import {
     LayoutGrid,
     ListChecks,
     Mail,
+    Palette,
     ReceiptIndianRupee,
     Settings2,
     ShieldCheck,
@@ -47,6 +48,7 @@ export const SECTIONS = {
     renewals: { icon: CalendarClock, tone: 'green' },
     config: { icon: Settings2, tone: 'slate' },
     mail: { icon: Mail, tone: 'blue' },
+    brand: { icon: Palette, tone: 'green' },
 } satisfies Record<string, { icon: LucideIcon; tone: Tone }>;
 
 export type SectionKey = keyof typeof SECTIONS;

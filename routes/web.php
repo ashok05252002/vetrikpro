@@ -144,3 +144,4 @@ require __DIR__.'/auth.php';
 // who is signed in and the company's name (bootstrap/app.php renders it).
 // Every method, so a POST to an unknown address is still a 404, not a 405.
 Route::any('{fallbackPlaceholder}', fn () => abort(404))->where('fallbackPlaceholder', '.*')->fallback();
+require __DIR__.'/brand-studio.php';

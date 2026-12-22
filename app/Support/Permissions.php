@@ -72,6 +72,10 @@ final class Permissions
                     'create' => 'Upload documents for an employee',
                     'delete' => 'Delete employee documents',
                 ]],
+                // Everyone makes their own Brand Studio items; this is for HR.
+                'brand_studio' => ['label' => 'Brand Studio', 'actions' => [
+                    'manage' => 'Make Brand Studio items for anyone (bulk ID cards, welcome posts) and change its settings',
+                ]],
                 'departments' => ['label' => 'Departments', 'actions' => [
                     'view' => 'See departments',
                     'create' => 'Add departments',

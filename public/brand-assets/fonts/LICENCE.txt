@@ -1,0 +1,4 @@
+League Spartan and Inter are free fonts under the SIL Open Font Licence (OFL 1.1).
+You can install and use them on any computer, for any project, including commercial work.
+Windows: right-click each .ttf/.otf file > Install for all users.  Mac: double-click > Install Font.
+League Spartan: https://fonts.google.com/specimen/League+Spartan   Inter: https://fonts.google.com/specimen/Inter
